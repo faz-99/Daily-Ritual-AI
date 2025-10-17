@@ -1,0 +1,82 @@
+flowchart TD
+    %% Frontend Layer
+    subgraph Frontend["🖥️ Frontend Layer"]
+        A1[Streamlit Frontend]
+        A2[Web Browser Interface]
+        A3[Mobile App Future]
+        A1 <--> A2 <--> A3
+    end
+
+    %% API Gateway Layer
+    subgraph API["🌐 API Gateway Layer"]
+        B0[Flask API Backend]
+        B1[/health/]
+        B2[/location/]
+        B3[/weather/]
+        B4[/api/recommend/]
+        B1 & B2 & B3 & B4 --> B0
+    end
+
+    %% Business Logic Layer
+    subgraph Logic["🧠 Business Logic Layer"]
+        C0[DailyRitualAgent Class]
+        C1[Mood Analysis]
+        C2[Context Builder]
+        C3[Recommendation Generator]
+        C0 --> C1 & C2 & C3
+    end
+
+    %% AI Integration Layer
+    subgraph AI["🤖 AI Integration Layer"]
+        D1[Strands Framework]
+        D2[AWS Bedrock Integration]
+        D3[Claude 3.5 Sonnet Model]
+        D1 <--> D2 <--> D3
+    end
+
+    %% External Services Layer
+    subgraph External["🌍 External Services Layer"]
+        E1[OpenWeather API]
+        E2[IP Geolocation Service]
+        E3[AWS Bedrock Service]
+    end
+
+    %% Enterprise Integration Layer
+    subgraph Enterprise["🏢 Enterprise Integration Layer"]
+        F1[Service Registry]
+        F2[Agent Gateway]
+        F3[Enterprise API]
+    end
+
+    %% Configuration Layer
+    subgraph Config["⚙️ Configuration & Environment"]
+        G1[config.py]
+        G2[AWS Profile Management]
+        G3[Environment Variables]
+    end
+
+    %% Main Connections
+    Frontend --> API
+    API --> Logic
+    Logic --> AI
+    AI --> External
+    AI --> Enterprise
+    Enterprise --> Config
+    AI -->|Response| Frontend
+
+    %% Styling
+    classDef frontendStyle fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef apiStyle fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef logicStyle fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef aiStyle fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef externalStyle fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    classDef enterpriseStyle fill:#f1f8e9,stroke:#33691e,stroke-width:2px
+    classDef configStyle fill:#e0f2f1,stroke:#004d40,stroke-width:2px
+
+    class A1,A2,A3 frontendStyle
+    class B0,B1,B2,B3,B4 apiStyle
+    class C0,C1,C2,C3 logicStyle
+    class D1,D2,D3 aiStyle
+    class E1,E2,E3 externalStyle
+    class F1,F2,F3 enterpriseStyle
+    class G1,G2,G3 configStyle
